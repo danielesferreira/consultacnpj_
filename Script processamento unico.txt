@@ -1,0 +1,87 @@
+using System;
+using System.IO;
+using System.Text;
+using Newtonsoft.Json;
+using System.Collections.Generic;
+
+class Atividade
+{
+    public string code { get; set; }
+    public string text { get; set; }
+}
+
+class Simples
+{
+    public bool optante { get; set; }
+    public string? data_opcao { get; set; }
+    public string? data_exclusao { get; set; }
+    public string ultima_atualizacao { get; set; }
+}
+
+class Billing
+{
+    public bool free { get; set; }
+    public bool database { get; set; }
+}
+
+class Empresa
+{
+    public string abertura { get; set; }
+    public string situacao { get; set; }
+    public string tipo { get; set; }
+    public string nome { get; set; }
+    public string porte { get; set; }
+    public string natureza_juridica { get; set; }
+    public List<Atividade> atividade_principal { get; set; }
+    public List<Atividade> atividades_secundarias { get; set; }
+    public string logradouro { get; set; }
+    public string numero { get; set; }
+    public string municipio { get; set; }
+    public string bairro { get; set; }
+    public string uf { get; set; }
+    public string cep { get; set; }
+    public string data_situacao { get; set; }
+    public string cnpj { get; set; }
+    public string ultima_atualizacao { get; set; }
+    public string status { get; set; }
+    public string fantasia { get; set; }
+    public string complemento { get; set; }
+    public string email { get; set; }
+    public string telefone { get; set; }
+    public string efr { get; set; }
+    public string motivo_situacao { get; set; }
+    public string situacao_especial { get; set; }
+    public string data_situacao_especial { get; set; }
+    public string capital_social { get; set; }
+    public Simples simples { get; set; }
+    public Simples simei { get; set; }
+    public Billing billing { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        string caminhoJson = "dados.json";
+        string caminhoCsv = "saida.csv";
+
+        string json = File.ReadAllText(caminhoJson);
+        var empresa = JsonConvert.DeserializeObject<Empresa>(json);
+
+        var sb = new StringBuilder();
+
+        // Cabeçalho
+        sb.AppendLine("CNPJ,Nome,Tipo,Situacao,Porte,Natureza Juridica,Abertura,Logradouro,Numero,Bairro,Municipio,UF,CEP,Simples Optante,Simei 	Optante,Telefone,Capital Social,Status,Atividade Principal,Atividades Secundarias");
+
+        // Atividades
+        string atividadePrincipal = string.Join(" | ", empresa.atividade_principal?.ConvertAll(a => $"{a.code} - {a.text}"));
+        string atividadesSecundarias = string.Join(" | ", empresa.atividades_secundarias?.ConvertAll(a => $"{a.code} - {a.text}"));
+
+        // Linha de dados
+        	sb.AppendLine($"{empresa.cnpj},{empresa.nome},{empresa.tipo},{empresa.situacao},{empresa.porte},{empresa.natureza_juridica},{empresa.abertura},{empresa.logrado	uro},{empresa.numero},{empresa.bairro},{empresa.municipio},{empresa.uf},{empresa.cep},{empresa.simples.optante},{empresa.simei.optante},{empresa.capital_social	},{empresa.telefone},{empresa.status},\"{atividadePrincipal}\",\"{atividadesSecundarias}\"");
+
+
+        File.WriteAllText(caminhoCsv, sb.ToString(), Encoding.UTF8);
+        Console.WriteLine("✅ CSV gerado com sucesso!");
+    }
+}

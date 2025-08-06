@@ -1,0 +1,17 @@
+C:\ConversorJsonCsv\bin\Debug\net9.0\ConversorJsonCsv.exe
+C:\ConversorJsonCsv\bin\Debug\net9.0\ConversorJsonCsv.deps.json
+C:\ConversorJsonCsv\bin\Debug\net9.0\ConversorJsonCsv.runtimeconfig.json
+C:\ConversorJsonCsv\bin\Debug\net9.0\ConversorJsonCsv.dll
+C:\ConversorJsonCsv\bin\Debug\net9.0\ConversorJsonCsv.pdb
+C:\ConversorJsonCsv\bin\Debug\net9.0\Newtonsoft.Json.dll
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.csproj.AssemblyReference.cache
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.GeneratedMSBuildEditorConfig.editorconfig
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.AssemblyInfoInputs.cache
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.AssemblyInfo.cs
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.csproj.CoreCompileInputs.cache
+C:\ConversorJsonCsv\obj\Debug\net9.0\Converso.801160A2.Up2Date
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.dll
+C:\ConversorJsonCsv\obj\Debug\net9.0\refint\ConversorJsonCsv.dll
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.pdb
+C:\ConversorJsonCsv\obj\Debug\net9.0\ConversorJsonCsv.genruntimeconfig.cache
+C:\ConversorJsonCsv\obj\Debug\net9.0\ref\ConversorJsonCsv.dll
